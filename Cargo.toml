@@ -1,0 +1,11 @@
+[package]
+name = "voz"
+version = "0.1.0"
+edition = "2021"
+description = "Sintetizador de voz concatenativo con tu propia voz (Windows, sin dependencias)"
+
+[dependencies]
+
+[profile.release]
+strip = true
+panic = "abort"
