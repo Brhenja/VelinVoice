@@ -57,13 +57,35 @@ Grabalas con:  voz grabar s n
 
 Español rioplatense: `ll` y `y` suenan "sh", `z` y `c` (e, i) suenan `s`, `v` suena `b`, `h` es muda, `qu`/`gu` pierden la u. La `r` inicial o después de `n`, `l`, `s` es fuerte (`rr`).
 
+Para que suene más natural (desde 0.2.0):
+
+- Las palabras de una frase se dicen **sin pausa** y las sílabas se rearman entre palabras (*los amigos* = lo-sa-mi-gos). Solo hay pausa en comas (250 ms) y puntos, signos y saltos de línea (400 ms).
+- Se **empareja el volumen** de todas las unidades y se filtra el ruido grave (por debajo de ~80 Hz).
+- La **sílaba tónica** se marca con las reglas del español (o con la tilde) y suena más fuerte y un 25% más larga. Los monosílabos como *el*, *de*, *que*, *con* no llevan acento.
+- Cada tramo de voz entra y sale con un fundido corto para evitar clics.
+
+## Ajustes
+
+Están al principio de `src/sintesis.rs`. Se cambian y se recompila:
+
+| Constante | Qué hace |
+|---|---|
+| `SOLAPE_MS` | crossfade entre unidades |
+| `OBJETIVO_RMS` | volumen al que se emparejan las unidades |
+| `ACENTO_GANANCIA` | fuerza extra de la tónica (`1.0` = sin cambio) |
+| `ACENTO_ALARGUE` | duración extra de la tónica (`0.0` = sin cambio) |
+
 ## Límites de esta versión
 
 - Los diptongos se dicen como dos vocales seguidas (*tiene* = ti + e + ne).
 - Los números y símbolos se toman como pausas.
-- Todas las unidades se pegan con un solape fijo de 12 ms.
-- Sin cambios de tono ni velocidad.
+- No hay entonación: el tono no cambia (solo volumen y duración en la tónica).
+- Las unidades que grabaste muy largas (por ejemplo `ma`, `la`, `na`) siguen durando lo que grabaste. Si algo suena lento, regrabalo más corto con `voz grabar ma`.
 - Solo Windows y micrófono predeterminado del sistema.
+
+## Tests
+
+Opcional: `cargo test` corre las pruebas de la conversión de texto y del procesado de audio.
 
 ## Estructura
 

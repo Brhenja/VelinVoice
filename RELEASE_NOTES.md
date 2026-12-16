@@ -1,8 +1,10 @@
-# voz 0.1.0
+# voz 0.2.0
 
-Primera versión: sintetizador de voz concatenativo con tu propia voz, por línea de comandos.
+Suena más natural, con el mismo banco de grabaciones de la 0.1.0.
 
-- Grabador guiado incluido (`voz grabar`), sin necesidad de Audacity.
-- Etapa 1: vocales y consonante + vocal (90 unidades). Etapa 2: consonantes sueltas.
-- `voz hablar "texto"` lo dice en voz alta; con un `.wav` al final también lo guarda.
+- Palabras enganchadas sin pausa, con las sílabas rearmadas entre palabras (*los amigos* = lo-sa-mi-gos).
+- Volumen parejo entre sílabas y filtro de ruido grave.
+- Acento en la sílaba tónica: más fuerte y más larga.
+- Fundidos de entrada y salida para evitar clics.
+- Ajustes en `src/sintesis.rs` (`ACENTO_GANANCIA`, `ACENTO_ALARGUE`, `OBJETIVO_RMS`, `SOLAPE_MS`).
 - Solo Windows. Sin dependencias.
